@@ -1,0 +1,38 @@
+{
+  "format": "skilllab-blockly",
+  "version": 1,
+  "workspace": {
+    "variables": [],
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "judge_print",
+          "fields": {
+            "END": "NEWLINE"
+          },
+          "inputs": {
+            "VALUE": {
+              "block": {
+                "type": "text_reverse",
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_prompt",
+                      "fields": {
+                        "TYPE": "TEXT",
+                        "TEXT": "請輸入文字"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "x": 24,
+          "y": 24
+        }
+      ]
+    }
+  }
+}
