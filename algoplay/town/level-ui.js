@@ -2,7 +2,7 @@
 // 長說明改成進場的任務卡，揭曉改成結算畫面，兩個都在同一個框裡換。
 import { h, wait, reducedMotion } from '../core/ui.js';
 
-export function gameShell(root, { icon, place, title, steps = 4, logTitle = '紀錄', onExit }) {
+export function gameShell(root, { place, title, steps = 4, logTitle = '紀錄', onExit }) {
   const dots = h('ol', { class: 'step-dots', 'aria-label': '關卡進度' },
     Array.from({ length: steps }, () => h('li', {})));
   const starBox = h('span', { class: 'bar-stars', 'aria-label': '這一關的星星：0 顆' });
@@ -24,7 +24,7 @@ export function gameShell(root, { icon, place, title, steps = 4, logTitle = '紀
   root.replaceChildren(h('div', { class: 'game' },
     h('div', { class: 'game-bar' },
       h('button', { class: 'icon-back', type: 'button', 'aria-label': '回小鎮', onclick: onExit }, '←'),
-      h('span', { class: 'bar-name' }, `${icon} ${place}`),
+      h('span', { class: 'bar-name' }, place),
       h('span', { class: 'bar-title' }, title),
       dots, starBox),
     body, result, briefLayer));
@@ -51,7 +51,7 @@ export function gameShell(root, { icon, place, title, steps = 4, logTitle = '紀
       return new Promise(resolve => {
         const button = h('button', { class: 'primary brief-go', type: 'button', onclick: close }, action);
         briefLayer.replaceChildren(h('div', { class: 'brief-card', role: 'dialog', 'aria-label': `${place}：${title}` },
-          h('p', { class: 'eyebrow' }, `${icon} ${place}`),
+          h('p', { class: 'eyebrow' }, place),
           h('h1', {}, title),
           lines.map(line => h('p', { class: 'brief-line', html: line })),
           goal ? h('p', { class: 'brief-goal' }, goal) : null,

@@ -1,4 +1,4 @@
-// 🧳 旅行社：畢旅路線
+// 旅行社：畢旅路線
 // 這一關的重點不是「排出最短路線」，而是「比較方法」：
 // 兩個看起來都很合理的規則都找不到最短路線，那只好全部試一遍——然後撞上組合爆炸。
 import { h, fmt, toast, meter, aiSay, quiz, stars, wait, reducedMotion } from '../core/ui.js';
@@ -18,25 +18,25 @@ const STAR_RULES = [
   ['quiz', '最後一題一次答對']
 ];
 
-const SCHOOL = { x: 70, y: 330, icon: '🏫', name: '學校' };
+const SCHOOL = { x: 70, y: 330, icon: '校', name: '學校' };
 const MAP_AREA = { x0: 95, x1: 540, y0: 70, y1: 315, gap: 100 };
 
 /** 練習地圖：最短 79 公里（唯一），每次去最近的 100，繞一圈 92。 */
 const MAP_A = [
-  { x: 124, y: 169, icon: '🦒', name: '動物園' },
-  { x: 229, y: 299, icon: '🏮', name: '老街' },
-  { x: 317, y: 141, icon: '⛰️', name: '山上' },
-  { x: 323, y: 257, icon: '🏯', name: '古蹟' },
-  { x: 540, y: 171, icon: '🎡', name: '遊樂園' }
+  { x: 124, y: 169, icon: '動', name: '動物園' },
+  { x: 229, y: 299, icon: '老', name: '老街' },
+  { x: 317, y: 141, icon: '山', name: '山上' },
+  { x: 323, y: 257, icon: '古', name: '古蹟' },
+  { x: 540, y: 171, icon: '遊', name: '遊樂園' }
 ];
 
 /** 驗收地圖：最短 82 公里（唯一），每次去最近的 112，繞一圈 104。只能交一次。 */
 const MAP_B = [
-  { x: 344, y: 149, icon: '💧', name: '瀑布' },
-  { x: 271, y: 278, icon: '♨️', name: '溫泉' },
-  { x: 515, y: 312, icon: '🏖️', name: '海邊' },
-  { x: 193, y: 214, icon: '🌃', name: '夜市' },
-  { x: 96, y: 128, icon: '🐄', name: '牧場' }
+  { x: 344, y: 149, icon: '瀑', name: '瀑布' },
+  { x: 271, y: 278, icon: '溫', name: '溫泉' },
+  { x: 515, y: 312, icon: '海', name: '海邊' },
+  { x: 193, y: 214, icon: '夜', name: '夜市' },
+  { x: 96, y: 128, icon: '牧', name: '牧場' }
 ];
 
 /**
@@ -52,10 +52,10 @@ const COUNT_LADDER = [5, 8, 11, 13, 15];
 
 /** 隨機挑戰地圖用的名字。 */
 const PLACE_POOL = [
-  { icon: '🦒', name: '動物園' }, { icon: '🏮', name: '老街' }, { icon: '⛰️', name: '山上' },
-  { icon: '🏯', name: '古蹟' }, { icon: '🎡', name: '遊樂園' }, { icon: '💧', name: '瀑布' },
-  { icon: '♨️', name: '溫泉' }, { icon: '🏖️', name: '海邊' }, { icon: '🌃', name: '夜市' },
-  { icon: '🐄', name: '牧場' }, { icon: '🛕', name: '廟口' }, { icon: '🌳', name: '森林' }
+  { icon: '動', name: '動物園' }, { icon: '老', name: '老街' }, { icon: '山', name: '山上' },
+  { icon: '古', name: '古蹟' }, { icon: '遊', name: '遊樂園' }, { icon: '瀑', name: '瀑布' },
+  { icon: '溫', name: '溫泉' }, { icon: '海', name: '海邊' }, { icon: '夜', name: '夜市' },
+  { icon: '牧', name: '牧場' }, { icon: '廟', name: '廟口' }, { icon: '森', name: '森林' }
 ];
 
 /**
@@ -64,7 +64,7 @@ const PLACE_POOL = [
  */
 const RULES = [
   {
-    id: 'near', icon: '🎯', name: '每次去最近的',
+    id: 'near', name: '每次去最近的',
     hint: '站在哪裡，就去還沒去過的裡面離現在最近的那一個。',
     solve: nearestRoute,
     describe: (spots, order, step) => {
@@ -75,7 +75,7 @@ const RULES = [
     }
   },
   {
-    id: 'loop', icon: '🔄', name: '照地圖繞一圈',
+    id: 'loop', name: '照地圖繞一圈',
     hint: '照著地圖上的位置繞一圈，不走回頭路。',
     solve: sweepRoute,
     describe: (spots, order, step) => {
@@ -259,9 +259,9 @@ function roundCompare() {
     caption.innerHTML = '兩個方法都會走完 5 個景點，但順序不一樣，總距離也就不一樣。';
     board.replaceChildren(...RULES.map(rule => h('button', {
       class: 'rule-card', type: 'button', onclick: () => takeGuess(rule.id)
-    }, h('span', { class: 'r-icon' }, rule.icon), h('b', {}, rule.name), h('span', { class: 'r-hint' }, rule.hint))),
+    }, h('b', {}, rule.name), h('span', { class: 'r-hint' }, rule.hint))),
       h('button', { class: 'rule-card plain', type: 'button', onclick: () => takeGuess('same') },
-        h('span', { class: 'r-icon' }, '🤝'), h('b', {}, '兩個一樣短'), h('span', { class: 'r-hint' }, '猜它們會走出一樣的距離。')));
+        h('b', {}, '兩個一樣短'), h('span', { class: 'r-hint' }, '猜它們會走出一樣的距離。')));
   }
 
   function takeGuess(id) {
@@ -279,7 +279,7 @@ function roundCompare() {
     for (const rule of RULES) {
       const { order, length } = rule.solve(SCHOOL, MAP_A);
       results.set(rule.id, { order, length });
-      aiSay(aiBox, `${rule.icon} <b>${rule.name}</b><br>${rule.hint}`, 'think');
+      aiSay(aiBox, `<b>${rule.name}</b><br>${rule.hint}`, 'think');
       map.drawGhost(null);
       map.drawRoute([]);
       const delay = reducedMotion() ? 0 : 620;
@@ -290,8 +290,8 @@ function roundCompare() {
         if (delay) await wait(delay);
       }
       map.standAt(-1);
-      caption.innerHTML = `${rule.icon} ${rule.name}：${routeNames(MAP_A, order)}，<b>${length}</b> 公里。`;
-      addLog(`${rule.icon} ${routeIcons(MAP_A, order)}`, `${length} 公里`, false);
+      caption.innerHTML = `${rule.name}：${routeNames(MAP_A, order)}，<b>${length}</b> 公里。`;
+      addLog(`${rule.name}：${routeIcons(MAP_A, order)}`, `${length} 公里`, false);
       showBoard();
       if (delay) await wait(900);
     }
@@ -302,7 +302,7 @@ function roundCompare() {
     board.replaceChildren(...RULES.map(rule => {
       const got = results.get(rule.id);
       return h('div', { class: got ? 'rule-card done' : 'rule-card waiting' },
-        h('span', { class: 'r-icon' }, rule.icon), h('b', {}, rule.name),
+        h('b', {}, rule.name),
         h('span', { class: 'r-km' }, got ? `${got.length} 公里` : '還沒跑'));
     }));
   }
@@ -319,7 +319,7 @@ function roundCompare() {
     map.drawRoute(results.get(winner === 'loop' ? 'loop' : 'near').order);
     map.drawGhost(results.get(winner === 'loop' ? 'near' : 'loop').order);
     say(feedback, right ? 'good' : 'info',
-      `${right ? '🎉 你押對了！' : `你押的是「${myGuess === 'same' ? '兩個一樣短' : RULES.find(r => r.id === myGuess).name}」，`}`
+      `${right ? '你押對了！' : `你押的是「${myGuess === 'same' ? '兩個一樣短' : RULES.find(r => r.id === myGuess).name}」，`}`
       + `比較短的是「<b>${winnerName}</b>」，${best} 公里。`);
     aiSay(aiBox, `兩個方法都跑完了。比較短的是 ${winnerName}，${best} 公里。<br>這樣……應該就是最短的了吧？`, 'proud');
     caption.innerHTML = `藍線是${winnerName}（${best} 公里），灰線是另一個（${Math.max(near, loop)} 公里）。`;
@@ -366,9 +366,9 @@ function roundCompare() {
       const km = routeLength(SCHOOL, MAP_A, order);
       if (myBest === null || km < myBest) myBest = km;
       const beat = km < target;
-      addLog(`🙋 ${routeIcons(MAP_A, order)}`, `${km} 公里`, beat);
+      addLog(`你：${routeIcons(MAP_A, order)}`, `${km} 公里`, beat);
       say(feedback, beat ? 'good' : 'info', beat
-        ? `🎉 <b>${km}</b> 公里，比兩個方法都短！所以那兩個方法都<b>不保證</b>找到最短的路線。`
+        ? `<b>${km}</b> 公里，比兩個方法都短！所以那兩個方法都<b>不保證</b>找到最短的路線。`
         : `你排出 ${km} 公里，還沒贏過 ${target} 公里。換一個第一站試試看？`);
       actions.replaceChildren(
         h('button', { class: beat ? 'primary' : '', onclick: roundOneShot }, '下一關：只有一次機會 →'),
@@ -417,7 +417,7 @@ function roundOneShot() {
     h('div', { class: 'rule-board small' }, RULES.map(rule => {
       const got = rule.id === 'near' ? near : loop;
       return h('div', { class: 'rule-card done' },
-        h('span', { class: 'r-icon' }, rule.icon), h('b', {}, rule.name),
+        h('b', {}, rule.name),
         h('span', { class: 'r-km' }, `${got.length} 公里`));
     })),
     h('div', { class: 'stage-actions' }, undo, clear, submit), feedback, actions);
@@ -449,11 +449,11 @@ function roundOneShot() {
     const won = km < target;
     const wasFirst = firstTry;
     firstTry = false;
-    addLog(`🙋 ${routeIcons(MAP_B, order)}`, `${km} 公里`, won);
+    addLog(`你：${routeIcons(MAP_B, order)}`, `${km} 公里`, won);
     map.drawGhost(null);
     if (won && wasFirst) earn('r1');
     say(feedback, won ? 'good' : 'bad', won
-      ? `🎉 <b>${km}</b> 公里，${wasFirst ? '一次就贏過兩個方法！' : '贏過兩個方法了！不過星星只算第一次交出去的那一條。'}最短的是 ${best.length} 公里。`
+      ? `<b>${km}</b> 公里，${wasFirst ? '一次就贏過兩個方法！' : '贏過兩個方法了！不過星星只算第一次交出去的那一條。'}最短的是 ${best.length} 公里。`
       : `你排出 ${km} 公里，沒有贏過 ${target} 公里。最短的是 <b>${best.length}</b> 公里：${routeNames(MAP_B, best.order)}。`);
     aiSay(aiBox, won
       ? '你只排一次就贏過我兩個方法……<br>那我的方法到底<b>什麼時候</b>才是對的？'
@@ -759,8 +759,7 @@ function reveal() {
         quizBox),
       h('section', { class: 'panel panel-pad' },
         h('div', { class: 'dex-unlock' },
-          h('span', { class: 'dex-icon', 'aria-hidden': 'true' }, '🧮'),
-          h('div', {}, h('h3', {}, fresh ? '圖鑑解鎖：窮舉' : '圖鑑：窮舉'),
+                    h('div', {}, h('h3', {}, fresh ? '圖鑑解鎖：窮舉' : '圖鑑：窮舉'),
             h('p', {}, '把所有可能都試一遍，保證找到，但可能算不完。'))),
         h('div', { class: 'panel-title', style: 'margin:18px 0 0' }, h('h3', {}, '這一關的星星'), countBox),
         starList,
@@ -855,7 +854,7 @@ function challenge(box) {
         streak++;
         streakBox.textContent = streak;
         if (streak > record) { saveModule('trip', 'streak', streak); bestBox.textContent = `最佳連勝 ${streak}`; }
-        say(feedback, 'good', `🎉 ${km} 公里，贏了！（最短的是 ${data.best.length} 公里）`);
+        say(feedback, 'good', `${km} 公里，贏了！（最短的是 ${data.best.length} 公里）`);
       } else {
         streak = 0;
         streakBox.textContent = '0';
@@ -874,7 +873,7 @@ function challenge(box) {
 /** 在小鎮頁面裡展開這一關。 */
 export function startTrip(root, { onExit, onProgress } = {}) {
   shell = gameShell(root, {
-    icon: '🧳', place: '旅行社', title: '畢旅路線：哪條路最短？',
+    place: '旅行社', title: '畢旅路線：哪條路最短？',
     steps: STEPS.length, logTitle: '路線紀錄', onExit
   });
   ({ stage, aiBox, meterBox, log, logCount } = shell);
@@ -893,7 +892,7 @@ export function startTrip(root, { onExit, onProgress } = {}) {
       '小 AI 有兩個排路線的方法，聽起來都很有道理。',
       '你的工作不是背答案，是<b>看穿它們什麼時候會出錯</b>。'
     ],
-    goal: '🎯 找出兩個方法的極限',
+    goal: '找出兩個方法的極限',
     action: '出發'
   }).then(() => roundCompare());
 }

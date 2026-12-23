@@ -1,4 +1,4 @@
-// 🏪 便利商店：找零錢
+// 便利商店：找零錢
 import { h, meter, aiSay, quiz, stars, wait, reducedMotion } from '../core/ui.js';
 import { gameShell } from './level-ui.js';
 import { aiAvatar } from '../core/cast.js';
@@ -10,8 +10,8 @@ const STEPS = ['當店員', '小 AI 的祕訣', '夜市代幣', '揭曉'];
 const STAR_RULES = [['r1', '台幣找零都用最少的硬幣'], ['r3', '在夜市找出小 AI 的反例'], ['quiz', '最後一題一次答對']];
 const NT_COINS = [50, 10, 5, 1];
 const CUSTOMERS = [
-  { who: '🧑‍🎓', what: '飯糰和牛奶', price: 13, paid: 100 },
-  { who: '👵', what: '報紙和口香糖', price: 64, paid: 100 }
+  { what: '飯糰和牛奶', price: 13, paid: 100 },
+  { what: '報紙和口香糖', price: 64, paid: 100 }
 ];
 const PUZZLES = [
   { tokens: [4, 3, 1], target: 6 },
@@ -128,7 +128,7 @@ function roundShop(index = 0, allBest = true) {
 
   stage.replaceChildren(
     h('div', { class: 'stage-top' }, h('h2', {}, `第 1 關：當店員（第 ${index + 1} / ${CUSTOMERS.length} 位客人）`), h('span', { class: 'tag accent' }, '資源：硬幣數量')),
-    h('div', { class: 'shop-scene' }, h('span', { class: 'who', 'aria-hidden': 'true' }, customer.who),
+    h('div', { class: 'shop-scene' },
       h('p', { html: `客人買了${customer.what} <b>${customer.price}</b> 元，付了 <b>${customer.paid}</b> 元。<br>要找 <b>${target}</b> 元。` })),
     maker.root, feedback, actions);
 }
@@ -192,7 +192,7 @@ function roundNightMarket(intro, index = 0) {
       addLog(`${target} 點：${joinCoins(picked)}`, picked.length < ai.length);
       if (picked.length < ai.length) {
         maker.lock();
-        say(feedback, 'good', `🎉 你只用了 ${picked.length} 枚，比小 AI 的 ${ai.length} 枚還少！你找到<b>反例</b>了。`);
+        say(feedback, 'good', `你只用了 ${picked.length} 枚，比小 AI 的 ${ai.length} 枚還少！你找到<b>反例</b>了。`);
         finish(true);
       } else {
         say(feedback, 'bad', `用了 ${picked.length} 枚，${picked.length === ai.length ? '和小 AI 一樣多' : '比小 AI 還多'}。有沒有不從最大的開始拿的湊法？`);
@@ -214,11 +214,11 @@ function roundNightMarket(intro, index = 0) {
 
   stage.replaceChildren(
     h('div', { class: 'stage-top' }, h('h2', {}, `第 3 關：夜市代幣（第 ${index + 1} / ${PUZZLES.length} 攤）`), h('span', { class: 'tag amber' }, '找出反例')),
-    h('div', { class: 'shop-scene' }, h('span', { class: 'who', 'aria-hidden': 'true' }, '🎯'),
+    h('div', { class: 'shop-scene' },
       h('p', { html: `這攤的代幣只有 <b>${tokens.join('、')}</b> 點。你贏了 <b>${target}</b> 點，要換成代幣。<br>你能用<strong>比小 AI 更少</strong>的代幣湊出 ${target} 點嗎？` })),
     h('div', { class: 'vs-row' },
       h('div', { class: 'vs-card' }, h('h3', {}, aiAvatar({ size: 26, mood: 'proud' }).el, '小 AI：每次拿最大的'), h('div', { class: 'coins-inline' }, ai.map(v => coinEl(v, 'token'))), h('p', { class: 'count' }, `${ai.length} 枚`)),
-      h('div', { class: 'vs-card' }, h('h3', {}, '🙋 你的湊法'), maker.root)),
+      h('div', { class: 'vs-card' }, h('h3', {}, '你的湊法'), maker.root)),
     feedback, actions);
 }
 
@@ -274,8 +274,7 @@ function reveal() {
         quizBox),
       h('section', { class: 'panel panel-pad' },
         h('div', { class: 'dex-unlock' },
-          h('span', { class: 'dex-icon', 'aria-hidden': 'true' }, '🪙'),
-          h('div', {}, h('h3', {}, fresh ? '圖鑑解鎖：貪婪演算法' : '圖鑑：貪婪演算法'), h('p', {}, '每一步都先拿眼前最好的，但不一定對。'))),
+                    h('div', {}, h('h3', {}, fresh ? '圖鑑解鎖：貪婪演算法' : '圖鑑：貪婪演算法'), h('p', {}, '每一步都先拿眼前最好的，但不一定對。'))),
         h('div', { class: 'panel-title', style: 'margin:18px 0 0' }, h('h3', {}, '這一關的星星'), countBox),
         starList,
         h('div', { class: 'action-row' },
@@ -303,7 +302,7 @@ function reveal() {
 /** 在小鎮頁面裡展開這一關。 */
 export function startCoins(root, { onExit, onProgress } = {}) {
   shell = gameShell(root, {
-    icon: '🏪', place: '便利商店', title: '找零錢：怎樣用最少的硬幣？',
+    place: '便利商店', title: '找零錢：怎樣用最少的硬幣？',
     steps: STEPS.length, logTitle: '找零紀錄', onExit
   });
   ({ stage, aiBox, meterBox, log, logCount } = shell);
@@ -317,7 +316,7 @@ export function startCoins(root, { onExit, onProgress } = {}) {
       '你今天在便利商店打工。',
       '客人付錢後要找零給他：<b>硬幣越少越好</b>，客人的錢包才不會塞滿零錢。'
     ],
-    goal: '🎯 每一筆都用最少的硬幣',
+    goal: '每一筆都用最少的硬幣',
     action: '開店'
   }).then(() => roundShop());
 }

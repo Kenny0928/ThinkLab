@@ -1,4 +1,4 @@
-// 🎉 教室：終極密碼
+// 教室：終極密碼
 import { h, fmt, toast, stars, lamps, aiSay, quiz, wait, reducedMotion } from '../core/ui.js';
 import { gameShell } from './level-ui.js';
 import { aiAvatar, teacherAvatar } from '../core/cast.js';
@@ -214,10 +214,10 @@ function roundHundred() {
       lockBoard();
       range.set(secret, secret);
       teacher.say('hit', `答對了，就是 <b>${secret}</b>！`);
-      pop(wrap, cells[secret - 1], `🎉 ${count} 次`, 'good');
+      pop(wrap, cells[secret - 1], `${count} 次`, 'good');
       say(feedback, 'good', perfect
-        ? `🎉 ${count} 次就猜中，而且每一次都猜在正中間——這就是最省的猜法！`
-        : `🎉 ${count} 次就猜中了！你每次是怎麼決定要猜哪個數字的？`);
+        ? `${count} 次就猜中，而且每一次都猜在正中間——這就是最省的猜法！`
+        : `${count} 次就猜中了！你每次是怎麼決定要猜哪個數字的？`);
       aiSay(aiBox, '好厲害！換我下場，<b>我們比比看誰先猜中</b>。', 'proud');
       actions.replaceChildren(
         h('button', { class: 'primary', onclick: roundRace }, '下一關：跟小 AI 比 →'),
@@ -331,7 +331,7 @@ function roundRace() {
     race.classList.add('is-lost');
     raceResult = { you: count, ai: aiAt };
     teacher.say('hit', `答對了，就是 <b>${secret}</b>！`);
-    say(feedback, 'good', `🎉 你猜 <b>${count}</b> 次就中了，小 AI 才爬到 <b>${aiAt}</b>。`);
+    say(feedback, 'good', `你猜 <b>${count}</b> 次就中了，小 AI 才爬到 <b>${aiAt}</b>。`);
     aiSay(aiBox, `你才猜 ${count} 次？我還在第 ${aiAt} 個……<br>我的方法沒有錯，只是<b>太花次數了</b>。`, 'sad');
     afterRace(false);
   }
@@ -343,7 +343,7 @@ function roundRace() {
     raceResult = { you: null, ai: secret };
     teacher.say('out', `小 AI 先猜到了，答案是 <b>${secret}</b>。`);
     say(feedback, 'bad', `小 AI 數了 <b>${secret}</b> 次，慢慢也數到了。它的方法很笨，但只要肯數就一定會中。`);
-    aiSay(aiBox, '我贏了！雖然……我猜了好多次。😅', 'proud');
+    aiSay(aiBox, '我贏了！雖然……我猜了好多次。', 'proud');
     form.hidden = true;
     actions.replaceChildren(h('button', { class: 'primary', onclick: roundRace }, '再比一次'));
     afterRace(true);
@@ -444,7 +444,7 @@ function roundMillion() {
       place(liveAll, secret, secret, 1, MAX);
       status.innerHTML = `答案就是 <b>${fmt(secret)}</b>！`;
       teacher.say('hit', `答對了，就是 <b>${fmt(secret)}</b>！`);
-      say(feedback, 'good', `🎉 ${count} 次就猜中了一百萬個數字裡的一個！`);
+      say(feedback, 'good', `${count} 次就猜中了一百萬個數字裡的一個！`);
       aiSay(aiBox, `我要猜 ${fmt(secret)} 次，你只用了 ${count} 次？！<br>你用的到底是什麼方法？`, 'shock');
       actions.replaceChildren(h('button', { class: 'primary', onclick: reveal }, '揭曉：這個方法叫什麼？ →'));
     },
@@ -511,8 +511,7 @@ function reveal() {
         quizBox),
       h('section', { class: 'panel panel-pad' },
         h('div', { class: 'dex-unlock' },
-          h('span', { class: 'dex-icon', 'aria-hidden': 'true' }, '🔍'),
-          h('div', {}, h('h3', {}, fresh ? '圖鑑解鎖：二分搜尋' : '圖鑑：二分搜尋'), h('p', {}, '每次看中間，範圍就少一半。'))),
+                    h('div', {}, h('h3', {}, fresh ? '圖鑑解鎖：二分搜尋' : '圖鑑：二分搜尋'), h('p', {}, '每次看中間，範圍就少一半。'))),
         h('div', { class: 'panel-title', style: 'margin:18px 0 0' }, h('h3', {}, '這一關的星星'), h('span', {}, `${earned.size} / 3`)),
         starList,
         h('div', { class: 'action-row' },
@@ -536,7 +535,7 @@ function reveal() {
 /** 在小鎮頁面裡展開這一關。 */
 export function startGuess(root, { onExit, onProgress } = {}) {
   shell = gameShell(root, {
-    icon: '🎉', place: '教室', title: '終極密碼：最少幾次能猜中？',
+    place: '教室', title: '終極密碼：最少幾次能猜中？',
     steps: STEPS.length, logTitle: '猜的紀錄', onExit
   });
   ({ stage, aiBox, meterBox, log, logCount } = shell);
@@ -552,7 +551,7 @@ export function startGuess(root, { onExit, onProgress } = {}) {
       '老師心裡想了一個 1～100 的數字。',
       '每猜一次，老師只會回答<b>太大</b>或<b>太小</b>。'
     ],
-    goal: '🎯 7 次以內猜中',
+    goal: '7 次以內猜中',
     action: '進教室'
   }).then(roundHundred);
 }

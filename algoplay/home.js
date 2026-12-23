@@ -6,11 +6,11 @@ import { createScene } from './town/scene.js';
 import { createBarsPreview } from './core/preview.js';
 
 const TEACHER_ROWS = [
-  ['🎉 教室', '終極密碼', '方法不同，花的資源差很多', '二分搜尋、O(log n)',
+  ['教室', '終極密碼', '方法不同，花的資源差很多', '二分搜尋、O(log n)',
     [['二分搜尋', 'chapter_searching/binary_search/'], ['時間複雜度', 'chapter_computational_complexity/time_complexity/']], '016、180、204'],
-  ['🏪 便利商店', '找零錢', '直覺的方法不一定對', '貪婪演算法與反例、動態規劃',
+  ['便利商店', '找零錢', '直覺的方法不一定對', '貪婪演算法與反例、動態規劃',
     [['貪婪演算法', 'chapter_greedy/greedy_algorithm/'], ['零錢兌換問題', 'chapter_dynamic_programming/unbounded_knapsack_problem/']], '192、188、189'],
-  ['🧳 旅行社', '畢旅路線', '電腦再快，也救不了太笨的方法', '窮舉、組合爆炸、O(n!)',
+  ['旅行社', '畢旅路線', '電腦再快，也救不了太笨的方法', '窮舉、組合爆炸、O(n!)',
     [['時間複雜度', 'chapter_computational_complexity/time_complexity/'], ['全排列問題', 'chapter_backtracking/permutations_problem/']], '—']
 ];
 

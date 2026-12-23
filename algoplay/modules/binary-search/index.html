@@ -25,19 +25,19 @@
   <main class="page">
     <div class="module-head">
       <p class="eyebrow">會動的演算法</p>
-      <h1 class="page-title">🔍 二分搜尋</h1>
+      <h1 class="page-title">二分搜尋</h1>
       <p class="page-lead">在排好序的數列裡找一個數：每次看中間，範圍就少一半。先看動畫、再猜下一步、自己動手，最後教機器人。</p>
     </div>
 
     <div class="tabs" role="tablist" aria-label="玩法">
-      <button role="tab" id="tab-watch" data-mode="watch" aria-controls="panel-anim" aria-selected="true">👀 看</button>
-      <button role="tab" id="tab-quiz" data-mode="quiz" aria-controls="panel-anim" aria-selected="false" tabindex="-1">🤔 猜</button>
-      <button role="tab" id="tab-play" data-mode="play" aria-controls="panel-play" aria-selected="false" tabindex="-1">🕹️ 做</button>
-      <button role="tab" id="tab-robot" data-mode="robot" aria-controls="panel-robot" aria-selected="false" tabindex="-1">🤖 教機器人</button>
-      <button role="tab" id="tab-next" data-mode="next" aria-controls="panel-next" aria-selected="false" tabindex="-1">📚 下一步</button>
+      <button role="tab" id="tab-watch" data-mode="watch" aria-controls="panel-anim" aria-selected="true">看</button>
+      <button role="tab" id="tab-quiz" data-mode="quiz" aria-controls="panel-anim" aria-selected="false" tabindex="-1">猜</button>
+      <button role="tab" id="tab-play" data-mode="play" aria-controls="panel-play" aria-selected="false" tabindex="-1">做</button>
+      <button role="tab" id="tab-robot" data-mode="robot" aria-controls="panel-robot" aria-selected="false" tabindex="-1">教機器人</button>
+      <button role="tab" id="tab-next" data-mode="next" aria-controls="panel-next" aria-selected="false" tabindex="-1">下一步</button>
     </div>
 
-    <!-- 👀 看 ／ 🤔 猜 -->
+    <!-- 看 ／ 猜 -->
     <section id="panel-anim" role="tabpanel" aria-labelledby="tab-watch">
       <p class="mode-intro" id="anim-intro"></p>
       <div class="data-bar panel">
@@ -96,7 +96,7 @@
       </div>
     </section>
 
-    <!-- 🕹️ 做 -->
+    <!-- 做 -->
     <section id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
       <p class="mode-intro">電腦看不到格子裡的數字，要「打開」才知道。用二分搜尋找出目標：每一輪先點中點 m 打開它，再決定往哪邊找。打開的格子越少越好，按錯會記一次錯誤。</p>
       <div class="play-grid">
@@ -119,7 +119,7 @@
       </div>
     </section>
 
-    <!-- 🤖 教機器人 -->
+    <!-- 教機器人 -->
     <section id="panel-robot" role="tabpanel" aria-labelledby="tab-robot" hidden>
       <p class="mode-intro">教機器人玩 <a href="../../town/index.html#guess">終極密碼</a>：不管答案是多少，機器人都要猜中，而且猜的次數越少越好。用積木寫出你的方法，下面會自動轉成 Python。</p>
       <div class="robot-grid">
@@ -175,7 +175,7 @@
       </div>
     </section>
 
-    <!-- 📚 下一步 -->
+    <!-- 下一步 -->
     <section id="panel-next" role="tabpanel" aria-labelledby="tab-next" hidden>
       <div class="bridge-intro">
         <p class="eyebrow">下一步</p>

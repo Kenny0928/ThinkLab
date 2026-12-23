@@ -39,7 +39,7 @@ function setPointers(cols, pointers) {
   });
 }
 
-/* ---------- 👀 看 ／ 🤔 猜 ---------- */
+/* ---------- 看 ／ 猜 ---------- */
 let cols = [];
 let lastVars = {};
 const player = new Player({
@@ -115,7 +115,7 @@ function finishQuiz() {
   saveModule(MODULE_ID, 'quiz', 1);
   const all = quizTally.first === quizTally.asked;
   $('#ask-box').replaceChildren(h('p', { class: 'feedback', 'data-tone': all ? 'good' : 'info' },
-    `${all ? '🎉 全部一次答對！' : '完成了！'}一共 ${quizTally.asked} 題，一次就答對 ${quizTally.first} 題。按 ↻ 可以再玩一次，或按「隨機一組」換數字。`));
+    `${all ? '全部一次答對！' : '完成了！'}一共 ${quizTally.asked} 題，一次就答對 ${quizTally.first} 題。按 ↻ 可以再玩一次，或按「隨機一組」換數字。`));
 }
 
 function showData() {
@@ -153,7 +153,7 @@ $$('#algo-switch button').forEach(button => button.addEventListener('click', () 
   loadAnimation();
 }));
 
-/* ---------- 🕹️ 做 ---------- */
+/* ---------- 做 ---------- */
 let game;
 let playCols = [];
 
@@ -270,14 +270,14 @@ function finishGame(found) {
   const earned = game.errors === 0 ? 3 : game.errors <= 2 ? 2 : 1;
   saveModule(MODULE_ID, 'play', earned);
   $('#play-result').replaceChildren(h('div', { class: 'result-card' },
-    h('h3', {}, found ? `🎉 找到了：第 ${game.found} 格` : `✓ 正確：${game.target} 不在數列裡`, stars(earned)),
+    h('h3', {}, found ? `找到了：第 ${game.found} 格` : `✓ 正確：${game.target} 不在數列裡`, stars(earned)),
     h('p', {}, `打開了 ${game.opened.size} 格，錯誤 ${game.errors} 次。一個一個打開，最多要開 ${game.nums.length} 格。`),
     h('button', { type: 'button', class: 'primary', onclick: newGame }, '再玩一局')));
 }
 
 $('#play-new').addEventListener('click', newGame);
 
-/* ---------- 📚 下一步 ---------- */
+/* ---------- 下一步 ---------- */
 const BRIDGES = [
   ['「每次猜中間」', '中點 m = ⌊(i + j) / 2⌋，程式寫成 m = (i + j) // 2。', '二分搜尋', 'chapter_searching/binary_search/'],
   ['「100 個數最多 7 次，100 萬個數 20 次」', '時間複雜度 O(log n)，叫做「對數階」；一個一個找的線性搜尋是 O(n)。', '時間複雜度', 'chapter_computational_complexity/time_complexity/'],
@@ -295,7 +295,7 @@ function renderBridge() {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem('thinklab_algoplay_robot_v1') || 'null'); } catch { /* 讀不到就當作還沒寫 */ }
     const text = saved ? toPython(saved).split('\n').filter(line => !line.startsWith('#')).join('\n').trim() : '';
-    codeBlock($('#my-python'), text || '# 還沒有寫積木？\n# 到「🤖 教機器人」試試看');
+    codeBlock($('#my-python'), text || '# 還沒有寫積木？\n# 到「教機器人」試試看');
   });
 }
 

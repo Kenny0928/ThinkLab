@@ -1,6 +1,6 @@
 // 城鎮關卡的純邏輯：不碰 DOM，可用 node --test 檢查。
 
-/* ---------- 🎉 終極密碼 ---------- */
+/* ---------- 終極密碼 ---------- */
 
 /** 回答猜測：'small' 表示猜得太小、'big' 表示太大、'hit' 表示猜中。 */
 export function answerFor(secret, guess) {
@@ -25,7 +25,7 @@ export function linearGuesses(min, secret) {
   return secret - min + 1;
 }
 
-/* ---------- 🏪 找零錢 ---------- */
+/* ---------- 找零錢 ---------- */
 
 /** 每次都先拿最大的硬幣。找不開時回傳 null。 */
 export function greedyChange(coins, amount) {
@@ -57,7 +57,7 @@ export function minChange(coins, amount) {
   return picked.sort((x, y) => y - x);
 }
 
-/* ---------- 🧳 畢旅路線 ---------- */
+/* ---------- 畢旅路線 ---------- */
 
 /** 兩地距離（公里），畫面座標每 10 單位算 1 公里，四捨五入到整數。 */
 export function distanceKm(a, b) {

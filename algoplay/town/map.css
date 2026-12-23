@@ -50,7 +50,7 @@
 .plate {
   position: absolute;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: 1fr;
   align-items: center;
   gap: 4px 7px;
   padding: 5px 9px 6px;
@@ -72,10 +72,9 @@
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(59, 130, 246, 0.35);
   color: white;
 }
-.plate .p-icon { font-size: 16px; line-height: 1; grid-row: span 2; }
 .plate .p-name { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
-.plate .p-sub { font-size: 11px; color: var(--muted); grid-column: 2; }
-.plate .p-stars { font-size: 11px; letter-spacing: 1px; color: #3a4355; grid-column: 2; }
+.plate .p-sub { font-size: 11px; color: var(--muted); }
+.plate .p-stars { font-size: 11px; letter-spacing: 1px; color: #3a4355; }
 .plate .p-stars b { color: var(--amber); font-weight: 400; }
 .plate.is-done { border-color: #2f6b58; }
 .plate.is-new::after {
@@ -231,7 +230,6 @@ body.level-open { overflow: hidden; }
 
 @media (max-width: 860px) {
   .plate { padding: 4px 7px 5px; gap: 3px 5px; }
-  .plate .p-icon { font-size: 13px; }
   .plate .p-name { font-size: 11px; }
   .plate .p-sub { display: none; }
   .plate .p-stars { font-size: 10px; }

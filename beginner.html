@@ -2347,7 +2347,7 @@
         $('common-mistakes').hidden = mistakes.length === 0;
         $('checkpoint-question').innerHTML = withCode(lesson.checkpoint);
         const pythonOnly = Array.isArray(lesson.allowedLanguages) && lesson.allowedLanguages.length === 1 && lesson.allowedLanguages[0] === 'python';
-        $('core-language-label').textContent = pythonOnly ? '🐍 本關使用 Python 實作' : '自由選用程式語言';
+        $('core-language-label').textContent = pythonOnly ? '本關使用 Python 實作' : '自由選用程式語言';
         $('variant-intro').textContent = pythonOnly
           ? '本關的核心題與兩題變體使用 Python 實作。變體展開時才載入編輯器；三題都完成才算通過。'
           : '核心題與兩題變體可使用 Scratch、Blockly 或 Python。變體展開時才載入編輯器；三題都完成才算通過，不同語言草稿會分別保存。';
@@ -2446,7 +2446,7 @@
         const label = index === 0 ? '變體 A' : '變體 B';
         const allowedLanguages = variant.allowedLanguages || lesson.allowedLanguages;
         const languageLabel = Array.isArray(allowedLanguages) && allowedLanguages.length === 1 && allowedLanguages[0] === 'python'
-          ? '🐍 Python 實作'
+          ? 'Python 實作'
           : '自由選用程式語言';
         return `
           <article class="variant-card" data-task="${taskKey}">

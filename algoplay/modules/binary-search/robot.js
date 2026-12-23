@@ -1,4 +1,4 @@
-// 🤖 教機器人：Blockly 工作區、測試評分、重播。第一次打開分頁才載入 Blockly。
+// 教機器人：Blockly 工作區、測試評分、重播。第一次打開分頁才載入 Blockly。
 import { $, h, fmt, stars, aiSay } from '../../core/ui.js';
 import { Player } from '../../core/player.js';
 import { saveModule } from '../../core/progress.js';
@@ -43,7 +43,7 @@ function defineBlocks(Blockly) {
     CONTROLS_FLOW_STATEMENTS_OPERATOR_CONTINUE: '直接進入下一輪'
   });
   Blockly.defineBlocksWithJsonArray([
-    { type: 'robot_start', message0: '🤖 機器人開始玩', nextStatement: null, colour: ROBOT_COLOUR, tooltip: '機器人從這裡開始，依序執行接在下面的積木。' },
+    { type: 'robot_start', message0: '機器人開始玩', nextStatement: null, colour: ROBOT_COLOUR, tooltip: '機器人從這裡開始，依序執行接在下面的積木。' },
     {
       type: 'robot_guess', message0: '猜 %1 的回答', args0: [{ type: 'input_value', name: 'NUM', check: 'Number' }],
       output: 'String', inputsInline: true, colour: ROBOT_COLOUR,
@@ -218,7 +218,7 @@ export async function initRobot() {
     saveModule('binary-search', 'robot', got.size);
 
     const ai = h('div');
-    const message = got.size === 3 ? '你的機器人比我厲害多了！一百萬個數字也只要 20 次。🤖✨'
+    const message = got.size === 3 ? '你的機器人比我厲害多了！一百萬個數字也只要 20 次。'
       : got.has('s2') ? '1～100 很厲害！可是一百萬的時候……是不是有地方直接寫了 1 或 100？試試「範圍最大值」積木。'
         : got.has('s1') ? '每次都猜得中，跟我的方法一樣……但是太花次數了。每次猜「中間」試試看？'
           : '機器人還沒辦法每次都猜中。按「重播這一局」看看它在哪裡卡住。';
@@ -304,7 +304,7 @@ export async function initRobot() {
       now.innerHTML = `答案是 <b>${fmt(secret)}</b>，機器人還不知道。按 ▶ 看它怎麼猜。`;
     } else {
       const vars = Object.entries(step.vars).map(([name, value]) => `${name} = ${typeof value === 'number' ? fmt(value) : value}`).join('、');
-      now.innerHTML = `第 ${step.n} 次：猜 <b>${fmt(step.x)}</b> → ${step.answer}${step.answer === '猜中' ? ' 🎉' : `，答案在 <b>${fmt(step.low)}</b>～<b>${fmt(step.high)}</b> 之間`}`;
+      now.innerHTML = `第 ${step.n} 次：猜 <b>${fmt(step.x)}</b> → ${step.answer}${step.answer === '猜中' ? '' : `，答案在 <b>${fmt(step.low)}</b>～<b>${fmt(step.high)}</b> 之間`}`;
       if (vars) now.append(h('br'), h('small', { style: 'color:var(--subtle)' }, `猜之前的變數：${vars}`));
     }
     const guesses = steps.slice(1, index + 1).filter(s => s.x !== undefined).slice(-40);

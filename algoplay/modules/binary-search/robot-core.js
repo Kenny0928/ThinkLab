@@ -24,7 +24,7 @@ const LABELS = {
 export function compile(json) {
   const tops = json?.blocks?.blocks || [];
   const starts = tops.filter(b => b.type === 'robot_start');
-  if (!starts.length) throw new RobotError('找不到「🤖 機器人開始玩」積木。從「機器人」分類拖一個出來，把程式接在它下面。');
+  if (!starts.length) throw new RobotError('找不到「機器人開始玩」積木。從「機器人」分類拖一個出來，把程式接在它下面。');
   const names = new Map((json.variables || []).map(v => [v.id, v.name]));
   return { entry: starts[0], names, loose: tops.length - 1, starts: starts.length };
 }

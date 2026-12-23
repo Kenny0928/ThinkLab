@@ -70,9 +70,8 @@ function plate(place, states) {
       : `${info.place}：施工中`,
     onclick: () => (info.open ? enter(place.id) : toast(`${info.place}還在蓋，敬請期待。`))
   },
-    h('span', { class: 'p-icon', 'aria-hidden': 'true' }, info.icon),
     h('span', { class: 'p-name' }, info.place),
-    h('span', { class: 'p-sub' }, info.open ? info.title : '🚧 施工中'));
+    h('span', { class: 'p-sub' }, info.open ? info.title : '施工中'));
 
   if (info.open) {
     el.append(h('span', { class: 'p-stars', 'aria-hidden': 'true' },
@@ -89,7 +88,6 @@ function renderPlates(states) {
     onclick: () => scene.goTo('dex').then(openDex),
     'aria-label': `演算法圖鑑，已收集 ${states.dex.found} 個`
   },
-    h('span', { class: 'p-icon', 'aria-hidden': 'true' }, '📔'),
     h('span', { class: 'p-name' }, '圖鑑'),
     h('span', { class: 'p-sub' }, `${states.dex.found} / ${DEX.length}`));
   hud.replaceChildren(...PLACES.map(place => plate(place, states)), board);
@@ -163,11 +161,9 @@ function openDex() {
   const progress = loadProgress();
   $('#dex-grid').replaceChildren(...DEX.map(entry => progress.dex[entry.id]
     ? h('div', { class: 'dex-card' },
-      h('span', { class: 'dex-icon', 'aria-hidden': 'true' }, entry.icon),
       h('h3', {}, entry.name),
       h('p', {}, entry.text))
     : h('div', { class: 'dex-card locked' },
-      h('span', { class: 'dex-icon', 'aria-hidden': 'true' }, entry.icon),
       h('h3', {}, '？？？'),
       h('p', {}, `到${entry.from}找找看。`))));
   $('#dex-dialog').showModal();

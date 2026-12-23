@@ -134,7 +134,6 @@
 .table-scroll { overflow-x: auto; }
 .reveal-extra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 .dex-unlock { display: flex; gap: 14px; align-items: center; }
-.dex-unlock .dex-icon { font-size: 34px; }
 .dex-unlock h3 { font-size: 17px; }
 .dex-unlock p { font-size: 13px; color: var(--muted); }
 .star-list { display: grid; gap: 6px; margin-top: 14px; font-size: 14px; color: var(--subtle); }
@@ -143,7 +142,6 @@
 
 /* 找零錢 */
 .shop-scene { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 14px 16px; border-radius: 10px; background: #181d28; border: 1px solid var(--line); }
-.shop-scene .who { font-size: 30px; }
 .shop-scene p { color: #c9d5e8; }
 .shop-scene b { color: white; font-family: var(--mono); }
 .shop-scene strong { color: white; }
@@ -192,13 +190,13 @@
 .trip-map .spot:hover circle, .trip-map .spot:focus-visible circle { stroke: var(--accent); fill: #1c2940; }
 .trip-map .spot:focus { outline: none; }
 .trip-map .spot.visited circle { stroke: var(--accent); fill: #172a4a; }
-.trip-map .spot text { font-size: 22px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.trip-map .spot text { font: 700 20px var(--font); fill: #dbe5f5; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .trip-map .spot .name { font: 600 12px var(--font); fill: #c9d5e8; }
 .trip-map .order-badge circle { fill: var(--accent); stroke: none; }
 .trip-map .order-badge text { font: 700 11px var(--mono); fill: white; text-anchor: middle; dominant-baseline: central; }
 .trip-map .home circle { fill: #15261f; stroke: var(--green); stroke-width: 2; }
 .trip-map .home text { text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-.trip-map .home .icon { font-size: 20px; }
+.trip-map .home .icon { font: 700 18px var(--font); fill: #b5f0da; }
 .trip-map .home .name { font: 600 12px var(--font); fill: #b5f0da; }
 .trip-map .edge-km { font: 600 11px var(--mono); fill: #9ec5ff; text-anchor: middle; paint-order: stroke; stroke: #10131b; stroke-width: 4px; }
 .trip-map .spot.now circle { stroke: var(--amber); fill: #2a2114; stroke-width: 3; }
@@ -209,12 +207,11 @@
 /* 方法卡：先押注哪一個比較短，再看它們跑 */
 .rule-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; flex: none; }
 .rule-card {
-  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto;
+  display: grid; grid-template-columns: 1fr; grid-template-rows: auto auto;
   gap: 2px 10px; align-items: center; text-align: left; white-space: normal;
   padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: #181d28;
 }
 button.rule-card:hover { background: #222a3a; border-color: var(--accent); }
-.rule-card .r-icon { font-size: 24px; grid-row: span 2; }
 .rule-card b { font-size: 14px; color: white; font-weight: 700; }
 .rule-card .r-hint { font-size: 12px; color: var(--muted); line-height: 1.45; }
 .rule-card .r-km { font: 700 16px var(--mono); color: var(--accent-ink); }
@@ -222,7 +219,6 @@ button.rule-card:hover { background: #222a3a; border-color: var(--accent); }
 .rule-card.waiting { opacity: 0.5; }
 .rule-card.waiting .r-km { color: var(--subtle); font-size: 13px; font-weight: 400; }
 .rule-board.small .rule-card { padding: 9px 12px; }
-.rule-board.small .rule-card .r-icon { font-size: 19px; }
 
 /* 第 3 關：選景點數量，讓瀏覽器真的去跑 */
 .count-ladder { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: none; }
